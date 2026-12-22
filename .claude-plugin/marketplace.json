@@ -1,0 +1,17 @@
+{
+  "name": "ebiskill",
+  "description": "EBI (Even Better If): an outside review of your work, then fixes that hold up.",
+  "owner": {
+    "name": "akaCT",
+    "url": "https://github.com/akaCT"
+  },
+  "plugins": [
+    {
+      "name": "ebi",
+      "source": "./",
+      "description": "Say EBI after any piece of work to get an outside review, fix what holds up and undo what made it worse.",
+      "category": "productivity",
+      "tags": ["improvement", "iteration", "review", "quality"]
+    }
+  ]
+}
