@@ -1,0 +1,15 @@
+{
+  "name": "ebi",
+  "displayName": "EBI: Even Better If",
+  "version": "2.0.0",
+  "description": "Even Better If: someone else looks at your work before you change it. Say EBI after any piece of work to get an outside review, fix what holds up and undo what made it worse.",
+  "author": {
+    "name": "akaCT",
+    "url": "https://github.com/akaCT"
+  },
+  "homepage": "https://ebiskill.com",
+  "repository": "https://github.com/akaCT/ebiskill",
+  "license": "MIT",
+  "keywords": ["ebi", "even-better-if", "improvement", "iteration", "review", "critique", "quality"],
+  "skills": ["./ebi-process"]
+}

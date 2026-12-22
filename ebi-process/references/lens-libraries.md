@@ -1,6 +1,6 @@
 # Domain-Specific Lens Libraries
 
-Referenced from ebi-process/SKILL.md, Phase 2 (Generate Improvement Ideas). Select lenses from the domain that fits the work. These replace the generic dimension checklist.
+Referenced from [rounds.md](rounds.md). Pick the questions that fit the work. A round needs only 1.
 
 **Design/Visual Lenses:**
 - Visual Hierarchy Audit
