@@ -1,0 +1,33 @@
+{
+  "run_id": "ebi-example",
+  "artifact": "volunteer sign-up email",
+  "mode": "standard",
+  "rounds": [
+    {
+      "run_id": "ebi-example",
+      "round": 1,
+      "theme": "Is every fact right",
+      "working": ["Both links open (checked)"],
+      "candidates": [
+        {"id": "1", "title": "Fix the drive date", "why": "Line 2 says Friday, the calendar says Saturday", "impact": "high", "evidence": "checked", "effort": "quick", "status": "applied"}
+      ],
+      "verification": {"check": "Compared the date with the calendar", "result": "pass"},
+      "decision": "Fixed the date.",
+      "next_options": []
+    },
+    {
+      "run_id": "ebi-example",
+      "round": 2,
+      "theme": "Can a new volunteer act on it",
+      "working": ["Both links open (checked)"],
+      "candidates": [
+        {"id": "1", "title": "Move the sign-up link above the story", "why": "Line 14: the link comes after 3 paragraphs", "impact": "high", "evidence": "checked", "effort": "quick", "status": "applied"},
+        {"id": "2", "title": "Add a countdown timer", "why": "It could create urgency", "impact": "low", "evidence": "argued", "effort": "large", "status": "cut", "cut_reason": "Most email apps will not run a timer"}
+      ],
+      "verification": {"check": "Opened both links", "result": "pass"},
+      "decision": "Moved the link.",
+      "next_options": []
+    }
+  ],
+  "outcome": {"summary": "2 changes made.", "stop_reason": "clean"}
+}

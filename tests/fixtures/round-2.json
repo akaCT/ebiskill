@@ -1,0 +1,17 @@
+{
+  "run_id": "ebi-example",
+  "round": 2,
+  "rounds_planned": 3,
+  "steering": "checkpoints",
+  "theme": "Can a new volunteer act on it",
+  "working": ["The first line says when the food drive is (judged)", "Both links open (checked)"],
+  "candidates": [
+    {"id": "1", "title": "Move the sign-up link above the story", "why": "Line 14: the link comes after 3 paragraphs", "impact": "high", "evidence": "checked", "effort": "quick", "status": "picked"},
+    {"id": "2", "title": "Say how long a shift lasts", "why": "Line 9 asks people to help out and gives no hours", "impact": "medium", "evidence": "checked", "effort": "quick", "status": "picked"},
+    {"id": "3", "title": "Open with 1 family's story", "why": "A story may bring more sign-ups", "impact": "high", "evidence": "hunch", "effort": "moderate", "status": "proposed", "test": "Show both openings to 5 past volunteers and ask which makes them want to come"},
+    {"id": "4", "title": "Add a countdown timer", "why": "It could create urgency", "impact": "low", "evidence": "argued", "effort": "large", "status": "cut", "cut_reason": "Most email apps will not run a timer"}
+  ],
+  "verification": {"check": "Open both links", "result": "not_run"},
+  "decision": "Move the link and add the shift length. Test the new opening before using it.",
+  "next_options": [{"id": "A", "title": "Read it on a phone", "why": "Line breaks may push the link off the first screen", "kind": "deeper"}]
+}
