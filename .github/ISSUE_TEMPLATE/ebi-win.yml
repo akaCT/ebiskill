@@ -1,11 +1,11 @@
 name: ✦ Share an EBI win
-description: Tell us what EBI made even better. The best ones get featured on ebiskill.com.
+description: Tell us what EBI made even better. This issue is public. The best ones get featured on ebiskill.com, only with your yes.
 title: "EBI made this even better: "
 labels: ["win"]
 body:
   - type: markdown
     attributes:
-      value: "Put your win in the **Title** above — one line, the way you'd say it to a friend. A couple of optional details below. Thanks for sharing; this is literally how EBI spreads."
+      value: "**This issue is public:** anyone can read it, so leave out anything private. We feature a win on ebiskill.com only if you tick the box at the end. Put your win in the **Title** above: 1 line, the way you'd say it to a friend. A couple of optional details below. Thanks for sharing; this is literally how EBI spreads."
   - type: checkboxes
     id: areas
     attributes:
@@ -28,3 +28,9 @@ body:
     attributes:
       label: How should we credit you? (optional)
       placeholder: "@yourhandle, your name, or leave blank"
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: May we feature it?
+      options:
+        - label: Yes, you may quote this on ebiskill.com, with the credit I gave above
