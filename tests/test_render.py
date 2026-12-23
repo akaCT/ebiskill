@@ -2,6 +2,7 @@
 styles have 1 definition (ebi-process/references/rounds.md)."""
 
 import importlib.util
+import copy
 import json
 import pathlib
 import re
@@ -284,3 +285,40 @@ class NetworkTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestDisplayFaults(unittest.TestCase):
+    def test_compact_markdown_lists_only_top_three(self):
+        r = copy.deepcopy(json.loads((FIXTURES / "round-2.json").read_text()))
+        for i in range(3, 7):
+            c = copy.deepcopy(r["candidates"][0]); c["id"] = str(i); c["title"] = f"Idea {i}"; c["impact"] = "low"
+            r["candidates"].append(c)
+        out = render.render_card_markdown(r, compact=True)
+        self.assertNotIn("Idea 6", out)
+        self.assertEqual(sum(1 for line in out.splitlines() if line.startswith("| ")), 4)
+
+    def test_visual_board_uses_run_scores(self):
+        run = copy.deepcopy(json.loads((FIXTURES / "run.json").read_text()))
+        run["scores_by_round"] = [{"round": 1, "baseline": 10, "best": 11}, {"round": 2, "baseline": 10, "best": 22}]
+        for rnd, own in zip(run["rounds"], (91, 92)):
+            rnd["scores_by_round"] = [{"round": rnd["round"], "baseline": 10, "best": own}]
+        out = render.render_scoreboard_widget(run)
+        self.assertIn("11", out); self.assertIn("22", out)
+        self.assertNotIn("91", out); self.assertNotIn("92", out)
+
+    def test_number_scores_by_round_names_the_problem(self):
+        run = copy.deepcopy(json.loads((FIXTURES / "run.json").read_text())); run["scores_by_round"] = 5
+        with self.assertRaises(render.InvalidInput) as cm:
+            render.run_scores(run)
+        self.assertIn("scores_by_round", str(cm.exception))
+
+    def test_custom_stop_reason_is_a_clean_sentence(self):
+        self.assertEqual(render.stop_sentence("The client asked us to pause."), "Stopped: The client asked us to pause.")
+        self.assertEqual(render.stop_sentence("budget ran out"), "Stopped: Budget ran out.")
+
+    def test_bad_option_error_does_not_echo_typed_value(self):
+        import contextlib, io
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), self.assertRaises(SystemExit):
+            render.main(["scoreboard", "--format=SECRET-VALUE", "x.json"])
+        self.assertNotIn("SECRET-VALUE", err.getvalue())
