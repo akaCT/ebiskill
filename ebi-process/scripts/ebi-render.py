@@ -383,6 +383,8 @@ def round_label(r):
 
 
 def round_scores(r):
+    if "scores_by_round" in r:
+        _list(r, "scores_by_round", "round")
     for s in r.get("scores_by_round") or []:
         if s["round"] == r["round"]:
             return s
@@ -559,7 +561,7 @@ def render_card_markdown(r, compact=False):
         lines.append("")
     lines.append("| # | Idea | Why | Impact | Evidence | Effort | Status |")
     lines.append("|---|---|---|---|---|---|---|")
-    ordered = open_candidates(r) + [c for c in r["candidates"] if c["status"] == "cut"]
+    ordered = open_candidates(r)[:3] if compact else open_candidates(r) + [c for c in r["candidates"] if c["status"] == "cut"]
     for c in ordered:
         why = f"Cut: {c['cut_reason']}" if c["status"] == "cut" else c["why"]
         lines.append(f"| {md(c['id'])} | {md(c['title'])} | {md(why)} | {c['impact']} | "
@@ -836,10 +838,16 @@ STOP_SENTENCES = {
 
 
 def stop_sentence(reason):
-    return STOP_SENTENCES.get(reason.strip().lower().rstrip("."), f"Stopped because {reason}")
+    known = STOP_SENTENCES.get(reason.strip().lower().rstrip("."))
+    if known:
+        return known
+    text = reason.strip().rstrip(".")
+    return f"Stopped: {text[:1].upper() + text[1:]}." if text else "Stopped."
 
 
 def run_scores(run):
+    if "scores_by_round" in run:
+        _list(run, "scores_by_round", "run")
     if run.get("scores_by_round"):
         return run["scores_by_round"], run.get("score_rubric")
     last = run["rounds"][-1]
@@ -904,10 +912,11 @@ def render_scoreboard_widget(run, with_chart=False):
             f'{esc(fallback)}</canvas></div>')
 
     rows = []
+    by_round = {x.get("round"): x for x in st["scores"]} if run.get("scores_by_round") else {}
     for r in rounds:
         icon, color, word = RESULT_STYLE[r["verification"]["result"]]
         applied = [c["title"] for c in r["candidates"] if c["status"] == "applied"]
-        s = round_scores(r)
+        s = by_round.get(r.get("round"), round_scores(r))
         score = f', score {fmt_num(s["baseline"])} → {fmt_num(s["best"])}' if s else ""
         rung = f', {r["depth_rung"]}' if r.get("depth_rung") else ""
         rows.append(
@@ -1033,9 +1042,16 @@ def cmd_examples(a):
     return "\n".join(written) + "\n"
 
 
+class _Parser(argparse.ArgumentParser):
+    def error(self, message):
+        message = re.sub(r"invalid choice: '[^']*'", "invalid choice", message)
+        message = re.sub(r"(--[\w-]+)=\S+", r"\1", message)
+        super().error(message)
+
+
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="ebi-render.py", description="Render EBI round cards, steering forms, and scoreboards.")
-    sub = p.add_subparsers(dest="cmd", required=True)
+    p = _Parser(prog="ebi-render.py", description="Render EBI round cards, steering forms, and scoreboards.")
+    sub = p.add_subparsers(dest="cmd", required=True, parser_class=_Parser)
     c = sub.add_parser("card", help="1 round as a card")
     c.add_argument("--data", required=True)
     c.add_argument("--format", choices=["widget", "markdown"], default="widget")
